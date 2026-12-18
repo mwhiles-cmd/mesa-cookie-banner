@@ -42,6 +42,17 @@
 
   var root, shadow, panel, floatBtn;
 
+  // Small cookie icon for the "Cookie settings" button
+  var COOKIE_SVG =
+    '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+      '<path d="M32 4a28 28 0 1 0 28 28 9 9 0 0 1-9-9 9 9 0 0 1-9-9 9 9 0 0 1-10-10z" fill="#C8955A" stroke="#7A5230" stroke-width="2"/>' +
+      '<circle cx="22" cy="24" r="4" fill="#5A3A1E"/>' +
+      '<circle cx="36" cy="38" r="4.5" fill="#5A3A1E"/>' +
+      '<circle cx="20" cy="42" r="3.5" fill="#5A3A1E"/>' +
+      '<circle cx="44" cy="48" r="3" fill="#5A3A1E"/>' +
+      '<circle cx="30" cy="52" r="2.5" fill="#5A3A1E"/>' +
+    '</svg>';
+
   function whenReady(cb) {
     if (window.consentPolicyManager) return cb(window.consentPolicyManager);
     window.addEventListener("consentPolicyManagerReady", function () {
@@ -91,8 +102,9 @@
       "input:focus-visible+.sl{outline:2px solid #fff;outline-offset:2px}",
       ".card.expanded{flex-direction:column;align-items:stretch;max-height:calc(100vh - 20px);overflow-y:auto}",
       ".card.expanded .btns{justify-content:flex-end}",
-      ".fl{position:fixed;left:16px;bottom:16px;z-index:2147483000;background:#111;color:#fff;border:1px solid #6E6E6E;border-radius:20px;padding:7px 14px;font-size:12px;text-transform:none;letter-spacing:0;font-weight:400;font-family:Helvetica,Arial,sans-serif;opacity:.85}",
-      ".fl:hover{opacity:1}",
+      ".fl{position:fixed;left:14px;bottom:14px;z-index:2147483000;width:36px;height:36px;padding:0;border:none;border-radius:50%;background:transparent;opacity:.5;line-height:0;transition:opacity .2s,transform .2s}",
+      ".fl:hover,.fl:focus-visible{opacity:1;transform:scale(1.08)}",
+      ".fl svg{width:36px;height:36px;display:block}",
       "@media (max-width:760px){.wrap{padding:8px}.card{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}.btns{justify-content:flex-end}p{font-size:12px}}"
     ].join("");
   }
@@ -203,7 +215,8 @@
     if (!floatBtn) {
       floatBtn = document.createElement("button");
       floatBtn.className = "fl";
-      floatBtn.textContent = TEXT.settings;
+      floatBtn.innerHTML = COOKIE_SVG;
+      floatBtn.title = TEXT.settings;
       floatBtn.setAttribute("aria-label", "Open cookie settings");
       floatBtn.onclick = function () { whenReady(function (m) { show(m, true); }); };
       shadow.appendChild(floatBtn);
