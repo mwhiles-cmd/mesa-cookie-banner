@@ -8,7 +8,8 @@
  *
  * Options (attributes on the <script> tag):
  *   data-accent   Button color, e.g. "#6E6E6E" (default grey)
- *   data-privacy  Privacy policy link (default "/privacy-policy")
+ *   data-privacy  Privacy policy link. Leave it off: the banner uses the site's own
+ *                 footer Privacy Policy link, and falls back to "/privacy-policy"
  *   data-floating "false" to hide the small "Cookie settings" button after a choice
  *
  * A footer link can reopen the settings: link it to  #cookie-settings
@@ -20,7 +21,7 @@
   var script = document.currentScript || {};
   var data = script.dataset || {};
   var ACCENT = data.accent || "#6E6E6E";
-  var PRIVACY = data.privacy || "/privacy-policy";
+  var PRIVACY_SET = /^https?:/i.test(data.privacy || "") ? data.privacy : "";
   var FLOATING = data.floating !== "false";
 
   var TEXT = {
@@ -109,7 +110,18 @@
     ].join("");
   }
 
+  // Use the site's own Privacy Policy link, so it is right on every site and address
+  function privacyLink() {
+    if (PRIVACY_SET) return PRIVACY_SET;
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      if (/privacy/i.test(links[i].getAttribute("href") || "")) return links[i].href;
+    }
+    return "/privacy-policy";
+  }
+
   function build(m) {
+    var PRIVACY = privacyLink();
     root = document.createElement("div");
     root.id = "mesa-cookie-banner";
     document.body.appendChild(root);
