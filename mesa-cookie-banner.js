@@ -7,7 +7,7 @@
  * decline. The banner shows until the visitor makes a choice.
  *
  * Options (attributes on the <script> tag):
- *   data-accent   Button color, e.g. "#8B1A12" (default MESA red)
+ *   data-accent   Button color, e.g. "#6E6E6E" (default grey)
  *   data-privacy  Privacy policy link (default "/privacy-policy")
  *   data-floating "false" to hide the small "Cookie settings" button after a choice
  *
@@ -19,13 +19,13 @@
 
   var script = document.currentScript || {};
   var data = script.dataset || {};
-  var ACCENT = data.accent || "#8B1A12";
+  var ACCENT = data.accent || "#6E6E6E";
   var PRIVACY = data.privacy || "/privacy-policy";
   var FLOATING = data.floating !== "false";
 
   var TEXT = {
     title: "We value your privacy",
-    body: "We use cookies to run this site, understand how visitors use it, and improve our advertising. You can accept all cookies, decline the optional ones, or choose which ones to allow.",
+    body: "We use cookies to improve your experience and our advertising.",
     privacy: "Privacy Policy",
     accept: "Accept All",
     decline: "Decline",
@@ -65,35 +65,35 @@
     return [
       ":host{all:initial}",
       "*{box-sizing:border-box;font-family:inherit}",
-      ".wrap{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;justify-content:center;padding:16px;font-family:Helvetica,Arial,sans-serif;pointer-events:none}",
-      ".card{pointer-events:auto;width:100%;max-width:1100px;background:#111;color:#fff;border-top:4px solid " + ACCENT + ";border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:20px 24px;display:flex;gap:24px;align-items:center}",
+      ".wrap{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;justify-content:center;padding:10px;font-family:Helvetica,Arial,sans-serif;pointer-events:none}",
+      ".card{pointer-events:auto;width:100%;max-width:860px;background:#111;color:#fff;border-left:4px solid " + ACCENT + ";border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:10px 14px;display:flex;gap:16px;align-items:center}",
       ".txt{flex:1;min-width:0}",
-      "h2{margin:0 0 6px;font-size:16px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}",
-      "p{margin:0;font-size:14px;line-height:1.5;color:#ddd}",
+      "h2{display:none}",
+      "p{margin:0;font-size:13px;line-height:1.4;color:#E6E6E6}",
       "a{color:#fff;text-decoration:underline}",
-      ".btns{display:flex;gap:10px;flex-shrink:0}",
-      "button{cursor:pointer;font-size:14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:4px;padding:11px 18px;border:2px solid " + ACCENT + ";background:transparent;color:#fff;white-space:nowrap}",
+      ".btns{display:flex;gap:8px;flex-shrink:0;align-items:center}",
+      "button{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:4px;padding:7px 12px;border:2px solid " + ACCENT + ";background:transparent;color:#fff;white-space:nowrap}",
       "button.primary{background:" + ACCENT + "}",
-      "button.link{border:none;padding:11px 6px;text-decoration:underline;text-transform:none;font-weight:400;letter-spacing:0}",
+      "button.link{border:none;padding:7px 4px;text-decoration:underline;text-transform:none;font-weight:400;letter-spacing:0}",
       "button:focus-visible{outline:2px solid #fff;outline-offset:2px}",
-      ".prefs{margin-top:14px;display:none;border-top:1px solid #333;padding-top:12px}",
+      ".prefs{margin-top:10px;display:none;border-top:1px solid #333;padding-top:6px}",
       ".prefs.open{display:block}",
-      ".row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:8px 0}",
-      ".row b{font-size:14px}",
-      ".row span{display:block;font-size:13px;color:#bbb;margin-top:2px}",
+      ".row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:6px 0}",
+      ".row b{font-size:13px}",
+      ".row span{display:block;font-size:12px;color:#C8C8C8;margin-top:2px}",
       ".sw{position:relative;width:44px;height:24px;flex-shrink:0}",
       ".sw input{opacity:0;width:0;height:0}",
-      ".sl{position:absolute;inset:0;background:#555;border-radius:24px;transition:.2s;cursor:pointer}",
+      ".sl{position:absolute;inset:0;background:#444;border-radius:24px;transition:.2s;cursor:pointer}",
       ".sl:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}",
-      "input:checked+.sl{background:" + ACCENT + "}",
+      "input:checked+.sl{background:#8A8A8A}",
       "input:checked+.sl:before{transform:translateX(20px)}",
       "input:disabled+.sl{opacity:.6;cursor:default}",
       "input:focus-visible+.sl{outline:2px solid #fff;outline-offset:2px}",
-      ".card.expanded{flex-direction:column;align-items:stretch;max-height:calc(100vh - 32px);overflow-y:auto}",
+      ".card.expanded{flex-direction:column;align-items:stretch;max-height:calc(100vh - 20px);overflow-y:auto}",
       ".card.expanded .btns{justify-content:flex-end}",
-      ".fl{position:fixed;left:16px;bottom:16px;z-index:2147483000;background:#111;color:#fff;border:1px solid #444;border-radius:20px;padding:7px 14px;font-size:12px;text-transform:none;letter-spacing:0;font-weight:400;font-family:Helvetica,Arial,sans-serif;opacity:.85}",
+      ".fl{position:fixed;left:16px;bottom:16px;z-index:2147483000;background:#111;color:#fff;border:1px solid #6E6E6E;border-radius:20px;padding:7px 14px;font-size:12px;text-transform:none;letter-spacing:0;font-weight:400;font-family:Helvetica,Arial,sans-serif;opacity:.85}",
       ".fl:hover{opacity:1}",
-      "@media (max-width:760px){.card{flex-direction:column;align-items:stretch;gap:14px;padding:18px}.btns{flex-wrap:wrap}.btns button{flex:1 1 auto}h2{font-size:15px}p{font-size:13px}}"
+      "@media (max-width:760px){.wrap{padding:8px}.card{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}.btns button{flex:1 1 auto}p{font-size:12px}}"
     ].join("");
   }
 
